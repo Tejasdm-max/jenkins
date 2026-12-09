@@ -15,14 +15,15 @@ pm.test("Status 200", () => pm.response.to.have.status(200));pm.test("Check Titl
 4. PUT: update the post
 PUT http://localhost:4000/posts/2
 Body:
+
 { "title": "Updated Local Post", "body": "Updated via PUT", "userId": 1}
 Tests:
 pm.test("Status 200", () => pm.response.to.have.status(200));pm.test("Check Update", () => pm.expect(pm.response.json().title).to.eql("Updated Local Post"));
-5. DELETE: remove the post
+6. DELETE: remove the post
 DELETE http://localhost:4000/posts/2
 Tests:
 pm.test("Status 200", () => pm.response.to.have.status(200));
-6. GET after delete: negative test
+7. GET after delete: negative test
 GET http://localhost:4000/posts/2
 Tests:
 pm.test("Status 404", () => pm.response.to.have.status(404));
